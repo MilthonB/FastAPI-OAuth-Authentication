@@ -1,0 +1,50 @@
+
+
+services:
+
+  postgres:
+    image: postgres:15
+    container_name: dev_postgres_fastapi
+    environment:
+      POSTGRES_USER: dev_user_fastapi
+      POSTGRES_PASSWORD: dev_password_fastapi
+      POSTGRES_DB: dev_db_fastapi
+    
+    ports:
+      - "5432:5432"
+
+    shm_size: 128mb
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    restart: always
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: dev_pgadmin_fastapi
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@loco.com
+      PGADMIN_DEFAULT_PASSWORD: admin_fastapi
+
+    ports:
+      - "8081:80"
+
+    volumes: 
+      - pgadmin-data:/var/lib/pgadmin
+
+    depends_on:
+      - postgres
+
+      
+    restart: unless-stopped
+
+
+
+
+
+
+volumes:
+  postgres_data:
+  pgadmin-data:
+
+
