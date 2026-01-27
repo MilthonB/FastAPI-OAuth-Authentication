@@ -6,6 +6,7 @@ from app.routes.google_auth_routes import route
 # from starlette.middleware.sessions import SessionMiddleware
 # from starlette.middleware.sessions import SessionMiddleware
 from starlette.middleware.sessions import SessionMiddleware
+# from app.init_db import init_db
 
 
 app: FastAPI = FastAPI(
@@ -29,6 +30,7 @@ app.include_router(route)
 
 @app.on_event("startup")
 async def startup_event() -> None:
+    # await init_db() # si no tienes o no manejas alembic usa esto para inicializar la db
     logger.info("Application has started")
 
 
