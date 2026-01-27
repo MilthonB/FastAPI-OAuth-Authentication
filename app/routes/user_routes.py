@@ -21,3 +21,7 @@ async def get_user(
     user: User =  Depends(get_cuurrent_user)
 ): 
     return {'user':user}
+
+
+
+# 2026-01-27T21:11:30.244Z

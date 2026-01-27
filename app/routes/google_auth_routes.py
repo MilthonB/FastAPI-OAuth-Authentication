@@ -35,7 +35,7 @@ async def google_callback(
         httponly=True,
         secure=True, # Solo Https (pon False en local)
         samesite="lax",
-        max_age=1800 # 30 mintos en segundos
+        # max_age=1800 # 30 mintos en segundos
     )
 
     return res

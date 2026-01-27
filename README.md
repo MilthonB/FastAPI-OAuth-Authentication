@@ -1,7 +1,7 @@
 # FastAPI OAuth Authentication
 
-![Estado](https://img.shields.io/badge/STATUS-IN%20PROGRESS-yellow?style=for-the-badge)
-![Python Version](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Estado](https://img.shields.io/badge/STATUS-BETA-yellow?style=for-the-badge)
+![Python Version](https://img.shields.io/badge/Python-3.13+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 
 
@@ -38,6 +38,40 @@ No se utiliza ningún framework frontend.
 
 ---
 
+
+## 🗄️ Base de Datos
+
+Este proyecto utiliza una base de datos relacional para persistir los usuarios autenticados.
+
+- **PostgreSQL**
+- **SQLAlchemy (Async ORM)**
+- **Modelos tipados**
+- Sesiones de base de datos gestionadas con `Depends`
+
+Los usuarios se crean automáticamente en el primer inicio de sesión OAuth,
+asociando el `sub` (ID único del proveedor) con el usuario interno del sistema.
+
+---
+### 🐳 Servicios de Base de Datos Docker
+
+El entorno Docker incluye servicios adicionales para facilitar el desarrollo:
+
+| Servicio | Descripción |
+|---------|------------|
+| **PostgreSQL** | Base de datos principal del proyecto |
+| **pgAdmin** | Interfaz web para administración de la base de datos |
+
+### Acceso a pgAdmin
+
+Una vez levantados los contenedores:
+
+### Construir y levantar los servicios
+```bash
+docker compose up
+```
+
+---
+
 ## 🔐 Flujo de Autenticación
 
 1. El usuario hace clic en **Iniciar sesión con Google**
@@ -51,7 +85,43 @@ No se utiliza ningún framework frontend.
 
 ---
 
-## 📂 Estructura del Proyecto
+## 🔄 Manejo de Sesión
+
+El sistema utiliza JWT propios para la sesión del usuario.
+
+- El `id_token` del proveedor se usa **solo para verificar identidad**
+- El backend genera un **JWT interno**
+- El JWT incluye:
+  - `sub` → ID del usuario
+  - `name`
+  - `email`
+  - `exp` → tiempo de expiración
+- El token se almacena en cookies HttpOnly
+
+Esto permite:
+- Independencia del proveedor OAuth
+- Control total sobre la sesión del usuario
+- Protección de rutas mediante dependencias (`get_current_user`)
+
+---
+
+## 🧠 Arquitectura
+
+El proyecto sigue una estructura desacoplada:
+
+- **Routes** → Definen endpoints
+- **Controllers** → Manejan la lógica de cada flujo OAuth
+- **Services** → Contienen lógica de negocio (ej. creación de usuarios)
+- **Models** → Entidades ORM
+
+Esta separación permite:
+- Escalabilidad
+- Testeo futuro sencillo
+- Código mantenible
+
+
+
+<!-- ## 📂 Estructura del Proyecto
 ```bash
 app/
 ├─ main.py # Punto de entrada de la aplicación FastAPI
@@ -60,10 +130,22 @@ app/
 ├─ config.py # Configuración de variables de entorno
 ├─ templates/ # Páginas HTML mínimas
 └─ static/ # Archivos estáticos opcionales
-```
+``` -->
 
 
-Estructura simple, legible y fácil de extender.
+<!-- Estructura simple, legible y fácil de extender. -->
+
+---
+
+## 🚀 Próximas Mejoras (Roadmap)
+
+- Refresh Tokens
+- Revocación de sesiones
+- Roles y permisos (RBAC)
+- Protección CSRF
+- Rate limiting
+- Cookies `SameSite` y `Secure`
+- Tests automatizados (pytest)
 
 ---
 
