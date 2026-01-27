@@ -3,6 +3,7 @@
 from fastapi import FastAPI
 import logging
 from app.routes.google_auth_routes import route
+from app.routes.user_routes import route_user
 # from starlette.middleware.sessions import SessionMiddleware
 # from starlette.middleware.sessions import SessionMiddleware
 from starlette.middleware.sessions import SessionMiddleware
@@ -26,6 +27,7 @@ app.add_middleware(
 logger = logging.getLogger(__name__)
 
 app.include_router(route)
+app.include_router(route_user)
 
 
 @app.on_event("startup")

@@ -16,7 +16,7 @@ def create_access_token(data: dict, expire_date:timedelta|None = None) -> str:
     """
 
     to_encode = data.copy() # Creas una copia de los datos para codificar para agregar la expiración
-
+    
     if expire_date: # Si se proporciona una fecha de expiración persona lizada
         expire = datetime.utcnow() + expire_date # Calcula la fecha de expiración personalizada
     else:
@@ -27,3 +27,4 @@ def create_access_token(data: dict, expire_date:timedelta|None = None) -> str:
     encode_jwt = jwt.encode(to_encode, SECRET_KEY, ALGORITHM) # Codifica el token JWT con la clave secreta y el algoritmo especificado
 
     return encode_jwt # Retorna el token JWT codificado
+
